@@ -1,0 +1,50 @@
+plugins {
+	id 'fabric-loom' version '1.14-SNAPSHOT'
+	id 'maven-publish'
+}
+
+version = '1.0.0'
+group = 'com.coordselector'
+
+base {
+	archivesName = 'coordselector'
+}
+
+loom {
+	accessWidenerPath = file("src/main/resources/coordselector.accesswidener")
+}
+
+repositories {
+	maven {
+		name = 'FabricMC'
+		url = 'https://maven.fabricmc.net/'
+	}
+	maven {
+		name = 'Modrinth'
+		url = 'https://api.modrinth.com/maven'
+		content {
+			includeGroup 'maven.modrinth'
+		}
+	}
+}
+
+dependencies {
+	minecraft 'com.mojang:minecraft:1.21.11'
+	mappings loom.officialMojangMappings()
+	modImplementation 'net.fabricmc:fabric-loader:0.16.9'
+	modImplementation "net.fabricmc.fabric-api:fabric-api:0.141.3+1.21.11"
+	modImplementation "maven.modrinth:yacl:3.8.2+1.21.11-fabric"
+	modCompileOnly "maven.modrinth:modmenu:13.0.0"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+	withSourcesJar()
+}
+
+jar {
+	from('LICENSE') {
+		rename { "${it}_${base.archivesName.get()}" }
+	}
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "coordselector",
+  "version": "1.0.0",
+  "name": "Coord Selector",
+  "description": "Left click with paper to set pos1, right click with paper to set pos2, then use /csclear to clear. customizable colors and line width in mod menu.",
+  "authors": ["OGcorn"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.coordselector.CoordSelectorClient"
+    ],
+    "modmenu": [
+      "com.coordselector.CoordSelectorModMenu"
+    ]
+  },
+  "mixins": [
+    "coordselector.mixins.json"
+  ],
+  "accessWidener": "coordselector.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "yet_another_config_lib_v3": ">=3.8.2"
+  }
+}
